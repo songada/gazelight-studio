@@ -20,19 +20,19 @@ South Bay mid-range peers: Pacifica Studio (Santa Clara), Rasskazova (San Jose),
 
 | Package | Price | Includes |
 |---|---|---|
-| Mini — 10 min studio | $150 | 5 retouched, 1 outfit/backdrop, up to 2 people |
-| Classic — 40 min studio | $200 intro | 10 retouched (cap), 2 outfits/backdrops, up to 6 people |
-| Signature — 120 min studio | $995 | 35 retouched + all colour-corrected proofs + 11×14 framed print, 3–4 outfits, up to 10 people |
+| Mini — 10 min studio | $149 | 5 retouched, 1 outfit/backdrop, up to 2 people |
+| Classic — 40 min studio | $299 | 10 retouched (cap), 2 outfits/backdrops, up to 6 people |
+| Signature — 100 min studio | $699 | 35 retouched + all colour-corrected proofs + 11×14 framed print, 3–4 outfits, up to 10 people |
 | Outdoor Classic — 60 min | $395 | 20 retouched, 1 location, Silicon Valley travel incl. |
 | Outdoor Signature — 90 min | $495 | 30 retouched, 1–2 locations, up to 10 people |
 | Graduation Studio — 60 min | $295 | 10 retouched, family included |
 | Graduation Campus — 90 min | $395 | 25+ retouched, 3–4 campus spots |
 | Kids Mini — 30 min | $250 | 10+ retouched, 1–2 outfits |
-| Kids + Family — 40 min | $200 intro | 10 retouched (Classic) |
+| Kids + Family — 40 min | $299 | 10 retouched (Classic) |
 
 Add-ons: extra retouched photo $30 · rush 48h $100 · extra person $50 · extra hour $250 · prints 5×7 from $10, 8×10 from $25 · reschedule free once. First-time clients 20% off Mini, Signature, Outdoor, Graduation and Kids.
 
-**Pricing basis (aligned 2026-11-08 with Song's Oct files):** `studio-pricing.md` (2026-10-20: Mini $395/30 min, Standard $695/1 hr, Premium $1,150/2 hr) and the $200 intro draft (2026-10-21: $200/40 min, 10 photos is a cap not "10+", first 5 orders, then $295 → $395). The site uses the intro ladder, reduced from the earlier Bay Area draft: Classic is the $200 intro (not $395), Signature is $995 (down from the $1,150 Premium, keeping the proofs + 11×14 print), Mini is a new $150 teaser, and the rest are cut ~10–15%. When the first 5 Classic sessions are done, change the Classic price to $295, then $395 — the step-up is written on the page.
+**Pricing basis (aligned 2026-11-08 with Song's Oct files):** `studio-pricing.md` (2026-10-20: Mini $395/30 min, Standard $695/1 hr, Premium $1,150/2 hr) and the $200 intro draft (2026-10-21: $200/40 min, 10 photos is a cap not "10+", first 5 orders, then $295 → $395). The site uses the intro ladder, reduced from the earlier Bay Area draft: Classic is the $200 intro (not $395), Signature is $995 (down from the $1,150 Premium, keeping the proofs + 11×14 print), Mini is a new $150 teaser, and the rest are cut ~10–15%. On 2026-11-27 Song reset the prices: Mini $149, Classic 40 min $299 (the $200 intro and its $295 → $395 step-up are gone), Signature 100 min $699, and the booking email changed to song@gazelightstudio.com.
 
 ## The 1-year gallery promise
 
@@ -48,11 +48,11 @@ All 35 portfolio photos are Song's real work from the Category page (Demo n-shGx
 - Sports: badminton red-shirt serve; white-shirt jump; 4-player sequence; green-dress sequence; studio multi-exposure sequence
 - Pets: black-and-white dog portrait; small dog in black & white — plus the dogs inside the family photos
 
-**Image sizes (updated 2026-11-08):** all 35 portfolio photos now use large sizes — 19 at L, 13 at XL, 3 at M — no S (225 px) thumbnails remain. Each larger URL came from that photo's own SmugMug photo page (og:image XL, or the page's size map for L); every size has its own URL token, so guessing a larger size from the S URL returns 403. All 35 URLs were verified HTTP 200 on 2026-11-08 (note: rapid bulk checks can briefly return 403 from SmugMug rate-limiting — re-checking individually returns 200). In SmugMug, the same photos can be re-inserted at L/XL from the gallery lightbox. Local reference copies are in `img/` (d01–d20, g01–g03, s01–s04, f01–f03, p01).
+**Image sizes (updated 2026-11-08):** all 33 portfolio photos now use large sizes — 17 at L, 13 at XL, 3 at M — no S (225 px) thumbnails remain. Each larger URL came from that photo's own SmugMug photo page (og:image XL, or the page's size map for L); every size has its own URL token, so guessing a larger size from the S URL returns 403. All 35 URLs were verified HTTP 200 on 2026-11-08 (note: rapid bulk checks can briefly return 403 from SmugMug rate-limiting — re-checking individually returns 200). In SmugMug, the same photos can be re-inserted at L/XL from the gallery lightbox. Local reference copies are in `img/` (d01–d20, g01–g03, s01–s04, f01–f03, p01).
 
 **Fixed 2026-11-08 — "Badminton — studio sequence" tile:** it had pointed at i-W92jrzk, which is actually the graduate-and-mom photo (the same image as the "Graduate & mom" tile, local `img/d15.jpg` / `img/g03.jpg`). The real studio multi-exposure is Demo photo i-6R96mnk (local `img/d16.jpg`); the tile now uses its large URL from SmugMug's oEmbed service, 643×800, verified loading on 2026-11-08. The public preview already showed the correct photo (from the local copy); the source file now matches it. If the preview is rebuilt, drop its review-notes exception for this tile.
 
-**Family + Pets galleries — fully used (2026-11-08):** Family n-Fs3GNc (17 photos) and Pets n-s27CMB (3 photos) are all in the portfolio now, one tile per pose at L size (400–800 px, all URLs verified 200). Added: mushroom-nest baby, baby tummy-time, new family of three (standing / dad seated / mom seated), hands-and-rings macro, black dress on blue-heart backdrop, tan-coat portrait, and the two remaining dog portraits (front-facing, profile). The near-duplicate alternate frames (second baby-blanket pose, second standing/seated family poses, second tan-coat pose) are NOT separate tiles — they are visible in the linked Family gallery. The Kids special card now uses the mushroom-nest baby as its image. Portfolio total: 35 tiles.
+**Family + Pets galleries — fully used (2026-11-08):** Family n-Fs3GNc (17 photos) and Pets n-s27CMB (3 photos) are all in the portfolio now, one tile per pose at L size (400–800 px, all URLs verified 200). Added: mushroom-nest baby, baby tummy-time, new family of three (standing / dad seated / mom seated), hands-and-rings macro, black dress on blue-heart backdrop, tan-coat portrait, and the two remaining dog portraits (front-facing, profile). The near-duplicate alternate frames (second baby-blanket pose, second standing/seated family poses, second tan-coat pose) are NOT separate tiles — they are visible in the linked Family gallery. The Kids special card now uses the mushroom-nest baby as its image. Portfolio total: 33 tiles.
 
 ## Put it into SmugMug
 

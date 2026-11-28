@@ -4,7 +4,7 @@
    1. Portfolio filter buttons
    2. Mobile nav toggle
    3. Package buttons pre-fill the booking form
-   4. Booking form composes a mailto: to song@gazelight.studio
+   4. Booking form composes a mailto: to song@gazelightstudio.com
    5. Portfolio lightbox — full-frame photo viewer, no cropping
    ============================================================ */
 (function () {
@@ -83,7 +83,7 @@
         '',
         'Thank you!'
       ];
-      var url = 'mailto:song@gazelight.studio'
+      var url = 'mailto:song@gazelightstudio.com'
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.href = url;

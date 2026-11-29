@@ -1,7 +1,7 @@
 # GazeLight Studio — redesigned homepage
 
-Files: `index.html` + `style.css` + `script.js` (no build step, no dependencies).
-Open `index.html` in a browser to preview locally — it loads `style.css` and `script.js` from the same folder.
+Files: `index.html` + `style.css` only (no build step, no dependencies).
+The JavaScript is inline at the bottom of `index.html`; open it in a browser to preview locally — it loads `style.css` from the same folder.
 
 ## What changed vs. the current site (walked 2026-11-08)
 

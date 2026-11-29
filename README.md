@@ -1,7 +1,6 @@
 # GazeLight Studio — redesigned homepage
 
-Files: `index.html` + `style.css` only (no build step, no dependencies).
-The JavaScript is inline at the bottom of `index.html`; open it in a browser to preview locally — it loads `style.css` from the same folder.
+`index.html` is self-contained — the CSS is inline at the top of `<body>` and the JavaScript at the bottom (no build step, no dependencies). Open it in a browser to preview locally. `style.css` is kept in the repo as the source of the inline block and as the paste-in for SmugMug's Advanced CSS.
 
 ## What changed vs. the current site (walked 2026-11-08)
 
@@ -57,9 +56,9 @@ All 35 portfolio photos are Song's real work from the Category page (Demo n-shGx
 
 ## Put it into SmugMug
 
-1. SmugMug > Customize > Content: replace the homepage with the `<body>` sections of `index.html`, in order.
-2. Customize > Theme > Advanced CSS: paste `style.css`.
-3. No JavaScript step — the script is inline at the bottom of `index.html` and comes along with it.
+1. SmugMug > Customize > Content: replace the homepage with the `<body>` sections of `index.html`, in order. The CSS and JavaScript are inline in the file, so they travel with the paste — no separate steps.
+2. If the styles still don't show after pasting (SmugMug sometimes strips `<style>` from HTML blocks), paste `style.css` into Customize > Theme > Advanced CSS instead. That was the actual failure on 2026-11-29: the HTML was live on SmugMug but the custom CSS had never been added, so every dark/gold background was missing.
+3. If the filters / lightbox / booking form don't work on the live site, SmugMug stripped the inline `<script>` — paste it into Customize > Advanced > Custom JavaScript instead.
 4. Keep the booking email song@gazelight.studio. The booking form only composes a mailto — nothing is sent or stored by the page, so no backend is needed.
 5. Image URLs are already large sizes (L/XL/M, verified 2026-11-08) — no S-size swap needed.
 6. The old $200 / "10+" / "8+" wording is removed everywhere; the new counts are exact numbers (5 / 15 / 35 …), so the site no longer contradicts itself.

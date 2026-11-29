@@ -25,11 +25,11 @@ South Bay mid-range peers: Pacifica Studio (Santa Clara), Rasskazova (San Jose),
 | Signature — 100 min studio | $699 | 35 retouched + all colour-corrected proofs + 11×14 framed print, 3–4 outfits, up to 10 people |
 | Outdoor Classic — 60 min | $395 | 20 retouched, 1 location, Silicon Valley travel incl. |
 | Outdoor Signature — 90 min | $495 | 30 retouched, 1–2 locations, up to 10 people |
-| Graduation Studio — 60 min | $295 | 10 retouched, family included |
-| Graduation Campus — 90 min | $395 | 25+ retouched, 3–4 campus spots |
+| Graduation Studio — 40 min | $299 | 10 retouched, family included |
+| Graduation Campus — 60 min | $395 | 20 retouched, 3–4 campus spots |
 | Kids Mini — 30 min | $250 | 10+ retouched, 1–2 outfits |
 | Kids + Family — 40 min | $299 | 10 retouched (Classic) |
-| Christmas Special — 20 min in-house | $149–$299 (by location) | 5 retouched, festive in-house set, limited time |
+| Christmas Special — 20 min in-house | $149–$299 (by location) | 5 retouched, shot at the client's own home, limited time |
 
 Add-ons: extra retouched photo $30 · rush 48h $100 · extra person $50 · extra hour $250 · prints 5×7 from $10, 8×10 from $25 · reschedule free once. First-time clients 20% off Mini, Signature, Outdoor, Graduation and Kids.
 

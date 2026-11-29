@@ -59,7 +59,7 @@ All 35 portfolio photos are Song's real work from the Category page (Demo n-shGx
 
 1. SmugMug > Customize > Content: replace the homepage with the `<body>` sections of `index.html`, in order.
 2. Customize > Theme > Advanced CSS: paste `style.css`.
-3. Customize > Advanced > Custom JavaScript (or a JS content block at the bottom): paste `script.js`.
+3. No JavaScript step — the script is inline at the bottom of `index.html` and comes along with it.
 4. Keep the booking email song@gazelight.studio. The booking form only composes a mailto — nothing is sent or stored by the page, so no backend is needed.
 5. Image URLs are already large sizes (L/XL/M, verified 2026-11-08) — no S-size swap needed.
 6. The old $200 / "10+" / "8+" wording is removed everywhere; the new counts are exact numbers (5 / 15 / 35 …), so the site no longer contradicts itself.

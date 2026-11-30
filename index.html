@@ -72,6 +72,7 @@ h3{font-size:1.35rem}
 .main-nav a{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:600}
 .main-nav a:hover{color:var(--ink)}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:1.1rem;cursor:pointer}
+.nav-checkbox{position:absolute;opacity:0;pointer-events:none}
 
 /* Hero */
 .hero{padding:72px 0 64px;background:linear-gradient(180deg,#f6efe4 0%,var(--paper) 100%)}
@@ -84,14 +85,15 @@ h3{font-size:1.35rem}
 .hero-img-a{grid-row:span 2;aspect-ratio:2/3}
 .hero-img-b{aspect-ratio:4/3}
 .hero-img-c{aspect-ratio:5/4}
-/* Lightbox */
-.lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(24,19,14,.93);padding:12px}
-.lightbox[hidden]{display:none}
-.lb-figure{margin:0;max-width:min(1700px,98vw);text-align:center}
+/* Lightbox — pure CSS, one :target overlay per photo, no JavaScript */
+.lightbox{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(24,19,14,.93);padding:12px}
+.lightbox:target{display:flex}
+.lb-backdrop{position:absolute;inset:0;display:block}
+.lb-figure{position:relative;z-index:1;margin:0;max-width:min(1700px,98vw);text-align:center}
 .lb-figure img{max-width:100%;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:8px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
 .lb-cap{margin-top:10px;color:#f3ead7;font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;align-items:baseline}
 .lb-cap a{color:#e8c87a}
-.lb-btn{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:46px;height:46px;font-size:1.4rem;line-height:1;cursor:pointer}
+.lb-btn{position:absolute;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:50%;width:46px;height:46px;font-size:1.4rem;line-height:1;cursor:pointer;text-decoration:none}
 .lb-btn:hover{background:rgba(255,255,255,.22)}
 .lb-close{top:18px;right:18px}
 .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
@@ -104,7 +106,16 @@ h3{font-size:1.35rem}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
 .filter-btn{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;color:var(--ink-soft)}
 .filter-btn:hover{border-color:var(--ink)}
-.filter-btn.is-active{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* Filter — pure CSS: radio inputs + :has(), no JavaScript */
+.filters input{position:absolute;opacity:0;pointer-events:none}
+.filters input:checked + .filter-btn{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filters input:focus-visible + .filter-btn{outline:2px solid var(--gold-deep);outline-offset:2px}
+#portfolio:has(#pf-family:checked) .g-item:not([data-cat~="family"]){display:none}
+#portfolio:has(#pf-kids:checked) .g-item:not([data-cat~="kids"]){display:none}
+#portfolio:has(#pf-portrait:checked) .g-item:not([data-cat~="portrait"]){display:none}
+#portfolio:has(#pf-graduation:checked) .g-item:not([data-cat~="graduation"]){display:none}
+#portfolio:has(#pf-sports:checked) .g-item:not([data-cat~="sports"]){display:none}
+#portfolio:has(#pf-pets:checked) .g-item:not([data-cat~="pets"]){display:none}
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .g-item{position:relative;display:block;border-radius:var(--radius);overflow:hidden;background:#e9e2d5;text-decoration:none;color:#fff;cursor:zoom-in}
 .g-item img{width:100%;aspect-ratio:4/3;object-fit:contain;transition:opacity .3s ease}
@@ -112,7 +123,6 @@ h3{font-size:1.35rem}
 .g-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.78));display:flex;flex-direction:column;gap:2px}
 .g-cap strong{font-family:var(--serif);font-size:1.05rem}
 .g-cap em{font-style:normal;font-size:.82rem;opacity:.85}
-.g-item.is-hidden{display:none}
 .gallery-note{margin-top:22px;color:var(--ink-soft);font-size:.95rem}
 
 /* Pricing */
@@ -195,7 +205,7 @@ h3{font-size:1.35rem}
   .addon-grid{grid-template-columns:repeat(2,1fr)}
   .footer-inner{grid-template-columns:1fr}
   .main-nav{position:absolute;top:66px;left:0;right:0;background:var(--paper);flex-direction:column;padding:18px 22px;border-bottom:1px solid var(--line);display:none}
-  .main-nav.is-open{display:flex}
+  .nav-checkbox:checked ~ .main-nav{display:flex}
   .nav-toggle{display:block;margin-left:auto}
   .site-header .btn-small{display:none}
   .section{padding:60px 0}
@@ -215,12 +225,12 @@ h3{font-size:1.35rem}
      in order: promo banner / header / hero / portfolio / packages / outdoor /
      specials / how-it-works / gallery-promise / addons / faq / book / footer.
   2. The CSS is inline in the <style> block at the top of <body>
-     (right above this comment) and the JavaScript is inline at the
-     bottom (before </body>) — both travel with the paste, no
+     (right above this comment) — it travels with the paste, no
      separate files. If SmugMug strips the <style> block, paste
      style.css into Customize > Theme > Advanced CSS instead.
-     SmugMug strips the <script> and there is no JavaScript box in
-     the current customizer, so the script does not run on SmugMug.
+  3. There is no JavaScript on this page at all. The portfolio
+     filter, lightbox, mobile menu and booking form all work with
+     CSS and mailto links only, so they work on SmugMug too.
   4. Keep the booking email song@gazelightstudio.com — every Book button
      is a mailto link, same as the current site. No payment or
      calendar is added; SmugMug has no built-in booking.
@@ -239,7 +249,7 @@ h3{font-size:1.35rem}
 <!-- HOLIDAY SPECIAL BANNER -->
 <div class="promo-banner" id="top" role="note">
   <p><strong>Holiday Special</strong> Christmas at your home — 20 min, 5 retouched photos, $149–$299 by location. Limited time.</p>
-  <a class="btn btn-gold btn-small" href="#book" data-package="Christmas Special — 20 min, $149–$299 (by location)">Book Christmas</a>
+  <a class="btn btn-gold btn-small" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Christmas%20Special">Book Christmas</a>
 </div>
 
 <header class="site-header">
@@ -248,6 +258,7 @@ h3{font-size:1.35rem}
       <span class="brand-mark">GL</span>
       <span class="brand-text"><strong>GazeLight</strong> Studio</span>
     </a>
+    <input type="checkbox" class="nav-checkbox" id="navToggle" aria-label="Open menu">
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#portfolio">Portfolio</a>
       <a href="#studio">Studio</a>
@@ -257,7 +268,7 @@ h3{font-size:1.35rem}
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn btn-dark btn-small" href="#book">Book a session</a>
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <label class="nav-toggle" for="navToggle" aria-label="Open menu">☰</label>
   </div>
 </header>
 
@@ -306,119 +317,126 @@ h3{font-size:1.35rem}
       <p class="section-intro">Every photo below is from a real GazeLight session. Tap a photo to view it large.</p>
 
       <div class="filters" role="group" aria-label="Filter portfolio">
-        <button class="filter-btn is-active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="family">Family</button>
-        <button class="filter-btn" data-filter="kids">Kids</button>
-        <button class="filter-btn" data-filter="portrait">Portraits</button>
-        <button class="filter-btn" data-filter="graduation">Graduation</button>
-        <button class="filter-btn" data-filter="sports">Sports</button>
-        <button class="filter-btn" data-filter="pets">Pets</button>
+        <input type="radio" name="pf" id="pf-all" checked>
+        <label class="filter-btn" for="pf-all">All</label>
+        <input type="radio" name="pf" id="pf-family">
+        <label class="filter-btn" for="pf-family">Family</label>
+        <input type="radio" name="pf" id="pf-kids">
+        <label class="filter-btn" for="pf-kids">Kids</label>
+        <input type="radio" name="pf" id="pf-portrait">
+        <label class="filter-btn" for="pf-portrait">Portraits</label>
+        <input type="radio" name="pf" id="pf-graduation">
+        <label class="filter-btn" for="pf-graduation">Graduation</label>
+        <input type="radio" name="pf" id="pf-sports">
+        <label class="filter-btn" for="pf-sports">Sports</label>
+        <input type="radio" name="pf" id="pf-pets">
+        <label class="filter-btn" for="pf-pets">Pets</label>
       </div>
 
       <div class="gallery-grid" id="galleryGrid">
         <!-- FAMILY -->
-        <a class="g-item" data-cat="family kids" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family kids" href="#lb-01">
           <img src="https://photos.smugmug.com/photos/i-zc3wjtX/0/MpNrtvMWF5qBKGNTV9wPPMXxQVhNpzJ3rdLPVDh3z/L/i-zc3wjtX-L.jpg" alt="Family of four on a warm beige studio backdrop" loading="lazy">
           <span class="g-cap"><strong>Family, beige backdrop</strong><em>Family · Studio</em></span></a>
-        <a class="g-item" data-cat="family pets" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family pets" href="#lb-02">
           <img src="https://photos.smugmug.com/photos/i-j267S93/0/MHhM9DBZdczv3TSmdqGgjN6XVXXNQpLn5mjNN2mth/M/i-j267S93-M.jpg" alt="Family of four sitting with their black and white dog" loading="lazy">
           <span class="g-cap"><strong>Family — and the dog</strong><em>Family · Pets welcome</em></span></a>
-        <a class="g-item" data-cat="family" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family" href="#lb-03">
           <img src="https://photos.smugmug.com/photos/i-Z9kTr44/0/Lb97GRngpD2TztBnw9K5cL94k5FSZmcPfq83KPTfc/M/i-Z9kTr44-M.jpg" alt="Family of four leaning together, laughing" loading="lazy">
           <span class="g-cap"><strong>The leaning portrait</strong><em>Family · Studio</em></span></a>
-        <a class="g-item" data-cat="family pets" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family pets" href="#lb-04">
           <img src="https://photos.smugmug.com/photos/i-RvPWB62/0/K7L4rT8Dh7KFdPxLJMKSnfw7p992XJB4wJd27fQV3/M/i-RvPWB62-M.jpg" alt="Family of four kneeling with their golden retriever" loading="lazy">
           <span class="g-cap"><strong>Family with golden retriever</strong><em>Family · Pets welcome</em></span></a>
-        <a class="g-item" data-cat="family kids" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family kids" href="#lb-05">
           <img src="https://photos.smugmug.com/photos/i-3vbgbcc/0/MRMhjhQ2hfvkCq5BxWzVDBvZ2phBP8tkShJkc3Jw3/L/i-3vbgbcc-L.jpg" alt="Family of five on a purple studio backdrop" loading="lazy">
           <span class="g-cap"><strong>Family of five</strong><em>Family · Studio</em></span></a>
         <!-- PORTRAITS -->
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="portrait" href="#lb-06">
           <img src="https://photos.smugmug.com/photos/i-QVWfHWZ/0/LQ2scKn6rB4jJwdNjLWbnpnW6x69QgsKvVr4W5Kct/XL/i-QVWfHWZ-XL.jpg" alt="Woman in a black suit, professional headshot" loading="lazy">
           <span class="g-cap"><strong>Headshot, black suit</strong><em>Personal portrait</em></span></a>
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="portrait" href="#lb-07">
           <img src="https://photos.smugmug.com/photos/i-3dR8s2h/0/NRjfp5rCQxH7cXLhFdzdqQBGs4sX4gCwFGqH24Qtq/XL/i-3dR8s2h-XL.jpg" alt="Young man in a patterned shirt, studio portrait on brown backdrop" loading="lazy">
           <span class="g-cap"><strong>Portrait, brown backdrop</strong><em>Personal portrait</em></span></a>
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="portrait" href="#lb-08">
           <img src="https://photos.smugmug.com/photos/i-DXwkc5v/0/NHVLvp3MxQH2KjXK65dLP42Xx3vbbn4s4GnhSPkLQ/XL/i-DXwkc5v-XL.jpg" alt="Smiling woman in an olive vest, studio portrait" loading="lazy">
           <span class="g-cap"><strong>Portrait, warm smile</strong><em>Personal portrait</em></span></a>
         <!-- GRADUATION -->
-        <a class="g-item" data-cat="graduation family" href="https://www.smugmug.com/gallery/n-9MfWc2">
+        <a class="g-item" data-cat="graduation family" href="#lb-09">
           <img src="https://photos.smugmug.com/photos/i-BV4gs5p/0/NFB9swgPzD9DBGQwTMPdkJDNVRH36xMDnqQczdp74/XL/i-BV4gs5p-XL.jpg" alt="Graduate in cap and gown with his family on a couch" loading="lazy">
           <span class="g-cap"><strong>Graduation — with family</strong><em>Graduation · Class of 2025</em></span></a>
-        <a class="g-item" data-cat="graduation" href="https://www.smugmug.com/gallery/n-9MfWc2">
+        <a class="g-item" data-cat="graduation" href="#lb-10">
           <img src="https://photos.smugmug.com/photos/i-t885BVX/0/NMGCW6ZdsDnFnDWvD8BhtLtsFNPgsH5spnWNX2gCv/L/i-t885BVX-L.jpg" alt="Graduate alone in cap and gown, red backdrop" loading="lazy">
           <span class="g-cap"><strong>Graduate, red backdrop</strong><em>Graduation · Studio</em></span></a>
-        <a class="g-item" data-cat="graduation family" href="https://www.smugmug.com/gallery/n-9MfWc2">
+        <a class="g-item" data-cat="graduation family" href="#lb-11">
           <img src="https://photos.smugmug.com/photos/i-wpWWTk2/0/NcWTzC3BcM9F86FqBn5StkVwW4g7ccGF8Jbfz89tr/XL/i-wpWWTk2-XL.jpg" alt="Graduate standing with his mother" loading="lazy">
           <span class="g-cap"><strong>Graduate &amp; mom</strong><em>Graduation · Family included</em></span></a>
         <!-- SPORTS -->
-        <a class="g-item" data-cat="sports" href="https://www.smugmug.com/gallery/n-Gjfk42">
+        <a class="g-item" data-cat="sports" href="#lb-12">
           <img src="https://photos.smugmug.com/photos/i-7zG9BMD/0/MQWGtWfzN7vCmqnkSHZNTpfbFhgfZfKMrMbFb53Pf/XL/i-7zG9BMD-XL.jpg" alt="Badminton player in a red shirt serving on court" loading="lazy">
           <span class="g-cap"><strong>Badminton — the serve</strong><em>Sports · On court</em></span></a>
-        <a class="g-item" data-cat="sports" href="https://www.smugmug.com/gallery/n-Gjfk42">
+        <a class="g-item" data-cat="sports" href="#lb-13">
           <img src="https://photos.smugmug.com/photos/i-2m5vT2p/0/K95WK82FXmKr8GLCPvtWFkvC9sGbx6RLrSGQ8F9Vd/L/i-2m5vT2p-L.jpg" alt="Badminton player jumping to hit the shuttlecock" loading="lazy">
           <span class="g-cap"><strong>Badminton — mid-air</strong><em>Sports · On court</em></span></a>
-        <a class="g-item" data-cat="sports" href="https://www.smugmug.com/gallery/n-Gjfk42">
+        <a class="g-item" data-cat="sports" href="#lb-14">
           <img src="https://photos.smugmug.com/photos/i-WvDkLNG/0/NVNSztC7WjVCWpgns5JCLCJvkXkVRMxpXTfGxS3bW/L/i-WvDkLNG-L.jpg" alt="Four badminton players in a multi-exposure sequence" loading="lazy">
           <span class="g-cap"><strong>Badminton — sequence</strong><em>Sports · Multi-exposure</em></span></a>
-        <a class="g-item" data-cat="sports" href="https://www.smugmug.com/gallery/n-Gjfk42">
+        <a class="g-item" data-cat="sports" href="#lb-15">
           <img src="https://photos.smugmug.com/photos/i-sFxBmZB/0/L4pq5HjrCggggrMTSvpJj772RtMxs5p3wKBvkgxBH/XL/i-sFxBmZB-XL.jpg" alt="Woman badminton player in a green dress, multi-exposure sequence" loading="lazy">
           <span class="g-cap"><strong>Badminton — green dress sequence</strong><em>Sports · Multi-exposure</em></span></a>
         <!-- MORE FROM THE DEMO GALLERY — the rest of the folder -->
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="portrait" href="#lb-16">
           <img src="https://photos.smugmug.com/photos/i-LsnFXq7/0/NPH5Z7R9CWQLrfrHPF3GtGmTwX7dXDLgSzHsZR3bn/L/i-LsnFXq7-L.jpg" alt="Woman in a yellow Minion hat and overalls against night bokeh lights" loading="lazy">
           <span class="g-cap"><strong>Minion night</strong><em>Portrait · Fun / bokeh</em></span></a>
-        <a class="g-item" data-cat="portrait family" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="portrait family" href="#lb-17">
           <img src="https://photos.smugmug.com/photos/i-dfPC8ZP/0/LrrStpWQm2QJmkCmX8DQ8fmzLbChwsNH4nT2x75KQ/XL/i-dfPC8ZP-XL.jpg" alt="Couple posing in the studio on a dark grey backdrop" loading="lazy">
           <span class="g-cap"><strong>Couple, dark backdrop</strong><em>Portrait · Studio</em></span></a>
-        <a class="g-item" data-cat="family kids pets" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family kids pets" href="#lb-18">
           <img src="https://photos.smugmug.com/photos/i-VRkVfnr/0/LBZJBsvPbGdQcsMcNrfNDFfxFb8XJTB7KH7pSsqHW/XL/i-VRkVfnr-XL.jpg" alt="Two sisters in white dresses holding their black and white dog" loading="lazy">
           <span class="g-cap"><strong>Sisters — and the dog</strong><em>Family · Kids · Pets</em></span></a>
-        <a class="g-item" data-cat="family pets" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family pets" href="#lb-19">
           <img src="https://photos.smugmug.com/photos/i-THMPFgF/0/LGCdKQgzJD7p26LqcqfJTHXGQh4PQQ5QnzNDJwMpG/XL/i-THMPFgF-XL.jpg" alt="Two women kneeling with their golden retriever on a beige backdrop" loading="lazy">
           <span class="g-cap"><strong>With golden retriever</strong><em>Family · Pets welcome</em></span></a>
-        <a class="g-item" data-cat="family" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="family" href="#lb-20">
           <img src="https://photos.smugmug.com/photos/i-TvfPLxL/0/NP2dtkXL7JGFjp8dFF46JSCrt4pK8gdrDKkMPGQ2k/XL/i-TvfPLxL-XL.jpg" alt="Family of three on a warm beige studio backdrop" loading="lazy">
           <span class="g-cap"><strong>Family of three</strong><em>Family · Studio</em></span></a>
-        <a class="g-item" data-cat="family" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="family" href="#lb-21">
           <img src="https://photos.smugmug.com/photos/i-wSFVG2m/0/NRRmdxmtz4BWTwwhhbPH8D44QbwtfzBvsr7nL2crf/L/i-wSFVG2m-L.jpg" alt="Family of four adults on a maroon studio backdrop" loading="lazy">
           <span class="g-cap"><strong>Family of four, maroon</strong><em>Family · Studio</em></span></a>
-        <a class="g-item" data-cat="graduation" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="graduation" href="#lb-22">
           <img src="https://photos.smugmug.com/photos/i-RBd9ZLf/0/MGrtBv4sP4KT23hzWwfqHmdGrvpMgCXCp48Pz4DDR/XL/i-RBd9ZLf-XL.jpg" alt="Graduate in a maroon gown holding a stack of books" loading="lazy">
           <span class="g-cap"><strong>Graduate — and her books</strong><em>Graduation · Studio</em></span></a>
-        <a class="g-item" data-cat="sports" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="sports" href="#lb-23">
           <img src="https://photos.smugmug.com/photos/i-6R96mnk/0/NP89HF2MNt6WQvJG4XZTcx5Cdc2nNLCsdMXGFqw88/643x800/i-6R96mnk-643x800.jpg" alt="Badminton player in a multi-exposure sequence on a grey studio backdrop" loading="lazy">
           <span class="g-cap"><strong>Badminton — studio sequence</strong><em>Sports · Multi-exposure</em></span></a>
-        <a class="g-item" data-cat="pets" href="https://www.smugmug.com/gallery/n-shGx9x">
+        <a class="g-item" data-cat="pets" href="#lb-24">
           <img src="https://photos.smugmug.com/photos/i-NkKz9V7/0/KJxJphgXcMZNjsQHNsLcJNFhhp3qdRfvRtKvxp5KS/XL/i-NkKz9V7-XL.jpg" alt="Close-up portrait of a black and white curly dog" loading="lazy">
           <span class="g-cap"><strong>Dog portrait</strong><em>Pets · Studio</em></span></a>
-        <a class="g-item" data-cat="pets" href="https://www.smugmug.com/gallery/n-s27CMB">
+        <a class="g-item" data-cat="pets" href="#lb-25">
           <img src="https://photos.smugmug.com/photos/i-6JRsQSs/0/LC3nspZVKz9mVNHXqf29VbrnchVMsCGSxhwxvknCg/L/i-6JRsQSs-L.jpg" alt="Small curly dog lying down, black and white portrait" loading="lazy">
           <span class="g-cap"><strong>Little dog, black &amp; white</strong><em>Pets · Studio</em></span></a>
         <!-- FAMILY GALLERY — baby series, portraits, pets (n-Fs3GNc / n-s27CMB) -->
-        <a class="g-item" data-cat="kids family" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="kids family" href="#lb-26">
           <img src="https://photos.smugmug.com/photos/i-tr3J7xr/0/MNn9qWfh6wxGwzMJDB2Jfw6rRDX9dQ4W2w6fsNSHL/L/i-tr3J7xr-L.jpg" alt="Baby girl smiling in a fairy-tale mushroom nest" loading="lazy">
           <span class="g-cap"><strong>Baby — mushroom nest</strong><em>Kids · Themed set</em></span></a>
-        <a class="g-item" data-cat="kids family" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="kids family" href="#lb-27">
           <img src="https://photos.smugmug.com/photos/i-HhNXHLV/0/KMbSDwhznGZZK7RSvVfDXF5HXk2m7vFR8qTzwf3VT/L/i-HhNXHLV-L.jpg" alt="Baby lying on her tummy on a beige blanket" loading="lazy">
           <span class="g-cap"><strong>Baby — tummy time</strong><em>Kids · Studio</em></span></a>
-        <a class="g-item" data-cat="family kids" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="family kids" href="#lb-28">
           <img src="https://photos.smugmug.com/photos/i-2R4VDWX/0/LvGWPvzrp4kj9M4ZKDTvzjQVWrWsrRXmDVXsghWfq/L/i-2R4VDWX-L.jpg" alt="Mother seated holding the baby, father standing beside her" loading="lazy">
           <span class="g-cap"><strong>Mom, baby &amp; dad</strong><em>Family · Kids</em></span></a>
-        <a class="g-item" data-cat="family kids" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="family kids" href="#lb-29">
           <img src="https://photos.smugmug.com/photos/i-jp6jHGQ/0/MxG2k3S7TLVbJqhtNHzJNVxtFGCpphjbrQd4ChJ9L/L/i-jp6jHGQ-L.jpg" alt="Close-up of a baby's hand on her parents' ringed hands" loading="lazy">
           <span class="g-cap"><strong>Hands &amp; rings</strong><em>Family · Detail</em></span></a>
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="portrait" href="#lb-30">
           <img src="https://photos.smugmug.com/photos/i-hwg5HRm/0/NZNqQcLVmTQQ8GL7hqsXNtw8g2tHQgg6VxSWzk9s3/L/i-hwg5HRm-L.jpg" alt="Woman in a long black dress against a blue heart backdrop" loading="lazy">
           <span class="g-cap"><strong>Portrait — blue heart</strong><em>Personal portrait</em></span></a>
-        <a class="g-item" data-cat="portrait" href="https://www.smugmug.com/gallery/n-Fs3GNc">
+        <a class="g-item" data-cat="portrait" href="#lb-31">
           <img src="https://photos.smugmug.com/photos/i-GBLFRq4/0/L9Thkx3B9F2FQrDnRhDLKq59ZhkV94JT8ZWSVHJX2/L/i-GBLFRq4-L.jpg" alt="Woman in a tan coat over a black dress, full length" loading="lazy">
           <span class="g-cap"><strong>Portrait — tan coat</strong><em>Personal portrait</em></span></a>
-        <a class="g-item" data-cat="pets" href="https://www.smugmug.com/gallery/n-s27CMB">
+        <a class="g-item" data-cat="pets" href="#lb-32">
           <img src="https://photos.smugmug.com/photos/i-XpVMx4Z/0/M6cHSVxjhrP3PtMBv99gfzCRXQZRWTckQcjHSVFSC/L/i-XpVMx4Z-L.jpg" alt="Front-facing close portrait of a curly dog, black and white" loading="lazy">
           <span class="g-cap"><strong>Dog — face to face</strong><em>Pets · Studio</em></span></a>
-        <a class="g-item" data-cat="pets" href="https://www.smugmug.com/gallery/n-s27CMB">
+        <a class="g-item" data-cat="pets" href="#lb-33">
           <img src="https://photos.smugmug.com/photos/i-H3FT3m4/0/KL9P2cn3sX6QBfHXwgQMnCm2bQ9v7cD4K6LWWsDPJ/L/i-H3FT3m4-L.jpg" alt="Dog in profile looking up, black and white" loading="lazy">
           <span class="g-cap"><strong>Dog — profile</strong><em>Pets · Studio</em></span></a>
       </div>
@@ -452,7 +470,7 @@ h3{font-size:1.35rem}
             <li>Headshot, profile photo, or one family pose</li>
             <li>Online gallery — kept 1 year</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#book" data-package="Mini — 10 min, $149">Book Mini</a>
+          <a class="btn btn-outline btn-block" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Mini">Book Mini</a>
         </article>
 
         <article class="price-card is-featured">
@@ -468,7 +486,7 @@ h3{font-size:1.35rem}
             <li>Posed + candid mix</li>
             <li>Online gallery — kept 1 year</li>
           </ul>
-          <a class="btn btn-gold btn-block" href="#book" data-package="Classic — 40 min, $299">Book Classic</a>
+          <a class="btn btn-gold btn-block" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Classic">Book Classic</a>
         </article>
 
         <article class="price-card">
@@ -484,7 +502,7 @@ h3{font-size:1.35rem}
             <li>One 11×14 framed print included</li>
             <li>Online gallery — kept 1 year</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#book" data-package="Signature — 100 min, $699">Book Signature</a>
+          <a class="btn btn-outline btn-block" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Signature">Book Signature</a>
         </article>
       </div>
       <p class="price-note">Classic is <strong>$299</strong> — the 10 photos are a cap, not “10+”; extra retouched photos are $30 each. First-time clients get <strong>20% off</strong> Mini, Signature, Outdoor, Graduation and Kids. Extra person: $50. Need more time? Extra hour: $250. 50% deposit to book; delivery within 7 days.</p>
@@ -515,7 +533,7 @@ h3{font-size:1.35rem}
             <li>Silicon Valley travel included</li>
             <li>Online gallery — kept 1 year</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#book" data-package="Outdoor Classic — 60 min, $395">Book Outdoor 60</a>
+          <a class="btn btn-outline btn-block" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Outdoor%20Classic">Book Outdoor 60</a>
         </article>
         <article class="price-card">
           <p class="pkg-time">90 minutes · 1–2 locations</p>
@@ -527,7 +545,7 @@ h3{font-size:1.35rem}
             <li>Two spots, one golden hour</li>
             <li>Online gallery — kept 1 year</li>
           </ul>
-          <a class="btn btn-outline btn-block" href="#book" data-package="Outdoor Signature — 90 min, $495">Book Outdoor 90</a>
+          <a class="btn btn-outline btn-block" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Outdoor%20Signature">Book Outdoor 90</a>
         </article>
       </div>
     </div>
@@ -548,7 +566,7 @@ h3{font-size:1.35rem}
               <p><strong>Studio — $299</strong> · 40 min · 10 retouched photos · family included</p>
               <p><strong>On campus — $395</strong> · 60 min · 20 retouched photos · 3–4 campus spots</p>
             </div>
-            <a class="btn btn-dark" href="#book" data-package="Graduation — Studio $299 / Campus $395">Book graduation</a>
+            <a class="btn btn-dark" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Graduation">Book graduation</a>
           </div>
         </article>
         <article class="special-card">
@@ -560,7 +578,7 @@ h3{font-size:1.35rem}
               <p><strong>Kids Mini — $250</strong> · 30 min · 10+ retouched photos · 1–2 outfits</p>
               <p><strong>Kids + Family — $299</strong> · 40 min Classic · 10 retouched photos · parents &amp; siblings in</p>
             </div>
-            <a class="btn btn-dark" href="#book" data-package="Kids — Mini $250 / Kids + Family $299">Book kids</a>
+            <a class="btn btn-dark" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Kids">Book kids</a>
           </div>
         </article>
         <article class="special-card">
@@ -571,7 +589,7 @@ h3{font-size:1.35rem}
             <div class="special-prices">
               <p><strong>$149–$299</strong> · 20 min · 5 retouched photos · price depends on location</p>
             </div>
-            <a class="btn btn-dark" href="#book" data-package="Christmas Special — 20 min, $149–$299 (by location)">Book Christmas</a>
+            <a class="btn btn-dark" href="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20Christmas%20Special">Book Christmas</a>
           </div>
         </article>
       </div>
@@ -650,7 +668,7 @@ h3{font-size:1.35rem}
         <p class="section-intro">Fill this in and it opens an email to <a href="mailto:song@gazelightstudio.com">song@gazelightstudio.com</a> with everything already written. Or just email us directly — either way, we reply within a day.</p>
         <p class="book-direct">Email: <a href="mailto:song@gazelightstudio.com">song@gazelightstudio.com</a><br>Studio: Fremont, Bay Area — exact address shared when you book.</p>
       </div>
-      <form class="book-form" id="bookForm">
+      <form class="book-form" id="bookForm" action="mailto:song@gazelightstudio.com?subject=Booking%20%E2%80%94%20GazeLight%20Studio" method="post" enctype="text/plain">
         <label>Package
           <select id="bookPackage" name="package">
             <option>Mini — 10 min, $149</option>
@@ -698,172 +716,337 @@ h3{font-size:1.35rem}
   <p class="footer-base">© 2026 GazeLight Studio · Every session includes a private online gallery, kept for one year. · Powered by SmugMug</p>
 </footer>
 
-  <!-- LIGHTBOX: portfolio photos open here, full frame, no cropping -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
-    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+<!-- LIGHTBOX: one :target overlay per photo, full frame, no cropping, no JavaScript -->
+  <div class="lightbox" id="lb-01" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
     <figure class="lb-figure">
-      <img id="lbImg" src="" alt="">
-      <figcaption class="lb-cap"><span id="lbCap"></span><a id="lbGallery" href="" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+      <img src="https://photos.smugmug.com/photos/i-zc3wjtX/0/MpNrtvMWF5qBKGNTV9wPPMXxQVhNpzJ3rdLPVDh3z/L/i-zc3wjtX-L.jpg" alt="Family of four on a warm beige studio backdrop">
+      <figcaption class="lb-cap"><span><strong>Family, beige backdrop</strong><em>Family · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
     </figure>
-    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-33" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-02" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-02" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-j267S93/0/MHhM9DBZdczv3TSmdqGgjN6XVXXNQpLn5mjNN2mth/M/i-j267S93-M.jpg" alt="Family of four sitting with their black and white dog">
+      <figcaption class="lb-cap"><span><strong>Family — and the dog</strong><em>Family · Pets welcome</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-01" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-03" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-03" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-Z9kTr44/0/Lb97GRngpD2TztBnw9K5cL94k5FSZmcPfq83KPTfc/M/i-Z9kTr44-M.jpg" alt="Family of four leaning together, laughing">
+      <figcaption class="lb-cap"><span><strong>The leaning portrait</strong><em>Family · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-02" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-04" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-04" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-RvPWB62/0/K7L4rT8Dh7KFdPxLJMKSnfw7p992XJB4wJd27fQV3/M/i-RvPWB62-M.jpg" alt="Family of four kneeling with their golden retriever">
+      <figcaption class="lb-cap"><span><strong>Family with golden retriever</strong><em>Family · Pets welcome</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-03" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-05" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-05" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-3vbgbcc/0/MRMhjhQ2hfvkCq5BxWzVDBvZ2phBP8tkShJkc3Jw3/L/i-3vbgbcc-L.jpg" alt="Family of five on a purple studio backdrop">
+      <figcaption class="lb-cap"><span><strong>Family of five</strong><em>Family · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-04" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-06" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-06" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-QVWfHWZ/0/LQ2scKn6rB4jJwdNjLWbnpnW6x69QgsKvVr4W5Kct/XL/i-QVWfHWZ-XL.jpg" alt="Woman in a black suit, professional headshot">
+      <figcaption class="lb-cap"><span><strong>Headshot, black suit</strong><em>Personal portrait</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-05" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-07" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-07" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-3dR8s2h/0/NRjfp5rCQxH7cXLhFdzdqQBGs4sX4gCwFGqH24Qtq/XL/i-3dR8s2h-XL.jpg" alt="Young man in a patterned shirt, studio portrait on brown backdrop">
+      <figcaption class="lb-cap"><span><strong>Portrait, brown backdrop</strong><em>Personal portrait</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-06" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-08" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-08" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-DXwkc5v/0/NHVLvp3MxQH2KjXK65dLP42Xx3vbbn4s4GnhSPkLQ/XL/i-DXwkc5v-XL.jpg" alt="Smiling woman in an olive vest, studio portrait">
+      <figcaption class="lb-cap"><span><strong>Portrait, warm smile</strong><em>Personal portrait</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-07" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-09" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-09" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-BV4gs5p/0/NFB9swgPzD9DBGQwTMPdkJDNVRH36xMDnqQczdp74/XL/i-BV4gs5p-XL.jpg" alt="Graduate in cap and gown with his family on a couch">
+      <figcaption class="lb-cap"><span><strong>Graduation — with family</strong><em>Graduation · Class of 2025</em></span><a href="https://www.smugmug.com/gallery/n-9MfWc2" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-08" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-10" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-10" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-t885BVX/0/NMGCW6ZdsDnFnDWvD8BhtLtsFNPgsH5spnWNX2gCv/L/i-t885BVX-L.jpg" alt="Graduate alone in cap and gown, red backdrop">
+      <figcaption class="lb-cap"><span><strong>Graduate, red backdrop</strong><em>Graduation · Studio</em></span><a href="https://www.smugmug.com/gallery/n-9MfWc2" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-09" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-11" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-11" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-wpWWTk2/0/NcWTzC3BcM9F86FqBn5StkVwW4g7ccGF8Jbfz89tr/XL/i-wpWWTk2-XL.jpg" alt="Graduate standing with his mother">
+      <figcaption class="lb-cap"><span><strong>Graduate &amp; mom</strong><em>Graduation · Family included</em></span><a href="https://www.smugmug.com/gallery/n-9MfWc2" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-10" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-12" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-12" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-7zG9BMD/0/MQWGtWfzN7vCmqnkSHZNTpfbFhgfZfKMrMbFb53Pf/XL/i-7zG9BMD-XL.jpg" alt="Badminton player in a red shirt serving on court">
+      <figcaption class="lb-cap"><span><strong>Badminton — the serve</strong><em>Sports · On court</em></span><a href="https://www.smugmug.com/gallery/n-Gjfk42" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-11" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-13" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-13" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-2m5vT2p/0/K95WK82FXmKr8GLCPvtWFkvC9sGbx6RLrSGQ8F9Vd/L/i-2m5vT2p-L.jpg" alt="Badminton player jumping to hit the shuttlecock">
+      <figcaption class="lb-cap"><span><strong>Badminton — mid-air</strong><em>Sports · On court</em></span><a href="https://www.smugmug.com/gallery/n-Gjfk42" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-12" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-14" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-14" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-WvDkLNG/0/NVNSztC7WjVCWpgns5JCLCJvkXkVRMxpXTfGxS3bW/L/i-WvDkLNG-L.jpg" alt="Four badminton players in a multi-exposure sequence">
+      <figcaption class="lb-cap"><span><strong>Badminton — sequence</strong><em>Sports · Multi-exposure</em></span><a href="https://www.smugmug.com/gallery/n-Gjfk42" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-13" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-15" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-15" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-sFxBmZB/0/L4pq5HjrCggggrMTSvpJj772RtMxs5p3wKBvkgxBH/XL/i-sFxBmZB-XL.jpg" alt="Woman badminton player in a green dress, multi-exposure sequence">
+      <figcaption class="lb-cap"><span><strong>Badminton — green dress sequence</strong><em>Sports · Multi-exposure</em></span><a href="https://www.smugmug.com/gallery/n-Gjfk42" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-14" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-16" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-16" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-LsnFXq7/0/NPH5Z7R9CWQLrfrHPF3GtGmTwX7dXDLgSzHsZR3bn/L/i-LsnFXq7-L.jpg" alt="Woman in a yellow Minion hat and overalls against night bokeh lights">
+      <figcaption class="lb-cap"><span><strong>Minion night</strong><em>Portrait · Fun / bokeh</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-15" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-17" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-17" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-dfPC8ZP/0/LrrStpWQm2QJmkCmX8DQ8fmzLbChwsNH4nT2x75KQ/XL/i-dfPC8ZP-XL.jpg" alt="Couple posing in the studio on a dark grey backdrop">
+      <figcaption class="lb-cap"><span><strong>Couple, dark backdrop</strong><em>Portrait · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-16" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-18" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-18" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-VRkVfnr/0/LBZJBsvPbGdQcsMcNrfNDFfxFb8XJTB7KH7pSsqHW/XL/i-VRkVfnr-XL.jpg" alt="Two sisters in white dresses holding their black and white dog">
+      <figcaption class="lb-cap"><span><strong>Sisters — and the dog</strong><em>Family · Kids · Pets</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-17" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-19" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-19" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-THMPFgF/0/LGCdKQgzJD7p26LqcqfJTHXGQh4PQQ5QnzNDJwMpG/XL/i-THMPFgF-XL.jpg" alt="Two women kneeling with their golden retriever on a beige backdrop">
+      <figcaption class="lb-cap"><span><strong>With golden retriever</strong><em>Family · Pets welcome</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-18" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-20" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-20" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-TvfPLxL/0/NP2dtkXL7JGFjp8dFF46JSCrt4pK8gdrDKkMPGQ2k/XL/i-TvfPLxL-XL.jpg" alt="Family of three on a warm beige studio backdrop">
+      <figcaption class="lb-cap"><span><strong>Family of three</strong><em>Family · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-19" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-21" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-21" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-wSFVG2m/0/NRRmdxmtz4BWTwwhhbPH8D44QbwtfzBvsr7nL2crf/L/i-wSFVG2m-L.jpg" alt="Family of four adults on a maroon studio backdrop">
+      <figcaption class="lb-cap"><span><strong>Family of four, maroon</strong><em>Family · Studio</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-20" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-22" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-22" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-RBd9ZLf/0/MGrtBv4sP4KT23hzWwfqHmdGrvpMgCXCp48Pz4DDR/XL/i-RBd9ZLf-XL.jpg" alt="Graduate in a maroon gown holding a stack of books">
+      <figcaption class="lb-cap"><span><strong>Graduate — and her books</strong><em>Graduation · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-21" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-23" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-23" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-6R96mnk/0/NP89HF2MNt6WQvJG4XZTcx5Cdc2nNLCsdMXGFqw88/643x800/i-6R96mnk-643x800.jpg" alt="Badminton player in a multi-exposure sequence on a grey studio backdrop">
+      <figcaption class="lb-cap"><span><strong>Badminton — studio sequence</strong><em>Sports · Multi-exposure</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-22" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-24" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-24" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-NkKz9V7/0/KJxJphgXcMZNjsQHNsLcJNFhhp3qdRfvRtKvxp5KS/XL/i-NkKz9V7-XL.jpg" alt="Close-up portrait of a black and white curly dog">
+      <figcaption class="lb-cap"><span><strong>Dog portrait</strong><em>Pets · Studio</em></span><a href="https://www.smugmug.com/gallery/n-shGx9x" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-23" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-25" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-25" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-6JRsQSs/0/LC3nspZVKz9mVNHXqf29VbrnchVMsCGSxhwxvknCg/L/i-6JRsQSs-L.jpg" alt="Small curly dog lying down, black and white portrait">
+      <figcaption class="lb-cap"><span><strong>Little dog, black &amp; white</strong><em>Pets · Studio</em></span><a href="https://www.smugmug.com/gallery/n-s27CMB" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-24" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-26" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-26" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-tr3J7xr/0/MNn9qWfh6wxGwzMJDB2Jfw6rRDX9dQ4W2w6fsNSHL/L/i-tr3J7xr-L.jpg" alt="Baby girl smiling in a fairy-tale mushroom nest">
+      <figcaption class="lb-cap"><span><strong>Baby — mushroom nest</strong><em>Kids · Themed set</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-25" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-27" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-27" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-HhNXHLV/0/KMbSDwhznGZZK7RSvVfDXF5HXk2m7vFR8qTzwf3VT/L/i-HhNXHLV-L.jpg" alt="Baby lying on her tummy on a beige blanket">
+      <figcaption class="lb-cap"><span><strong>Baby — tummy time</strong><em>Kids · Studio</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-26" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-28" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-28" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-2R4VDWX/0/LvGWPvzrp4kj9M4ZKDTvzjQVWrWsrRXmDVXsghWfq/L/i-2R4VDWX-L.jpg" alt="Mother seated holding the baby, father standing beside her">
+      <figcaption class="lb-cap"><span><strong>Mom, baby &amp; dad</strong><em>Family · Kids</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-27" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-29" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-29" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-jp6jHGQ/0/MxG2k3S7TLVbJqhtNHzJNVxtFGCpphjbrQd4ChJ9L/L/i-jp6jHGQ-L.jpg" alt="Close-up of a baby's hand on her parents' ringed hands">
+      <figcaption class="lb-cap"><span><strong>Hands &amp; rings</strong><em>Family · Detail</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-28" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-30" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-30" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-hwg5HRm/0/NZNqQcLVmTQQ8GL7hqsXNtw8g2tHQgg6VxSWzk9s3/L/i-hwg5HRm-L.jpg" alt="Woman in a long black dress against a blue heart backdrop">
+      <figcaption class="lb-cap"><span><strong>Portrait — blue heart</strong><em>Personal portrait</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-29" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-31" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-31" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-GBLFRq4/0/L9Thkx3B9F2FQrDnRhDLKq59ZhkV94JT8ZWSVHJX2/L/i-GBLFRq4-L.jpg" alt="Woman in a tan coat over a black dress, full length">
+      <figcaption class="lb-cap"><span><strong>Portrait — tan coat</strong><em>Personal portrait</em></span><a href="https://www.smugmug.com/gallery/n-Fs3GNc" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-30" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-32" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-32" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-XpVMx4Z/0/M6cHSVxjhrP3PtMBv99gfzCRXQZRWTckQcjHSVFSC/L/i-XpVMx4Z-L.jpg" alt="Front-facing close portrait of a curly dog, black and white">
+      <figcaption class="lb-cap"><span><strong>Dog — face to face</strong><em>Pets · Studio</em></span><a href="https://www.smugmug.com/gallery/n-s27CMB" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-31" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-33" aria-label="Next photo">›</a>
+  </div>
+  <div class="lightbox" id="lb-33" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <a class="lb-backdrop" href="#portfolio" aria-label="Close"></a>
+    <figure class="lb-figure">
+      <img src="https://photos.smugmug.com/photos/i-H3FT3m4/0/KL9P2cn3sX6QBfHXwgQMnCm2bQ9v7cD4K6LWWsDPJ/L/i-H3FT3m4-L.jpg" alt="Dog in profile looking up, black and white">
+      <figcaption class="lb-cap"><span><strong>Dog — profile</strong><em>Pets · Studio</em></span><a href="https://www.smugmug.com/gallery/n-s27CMB" target="_blank" rel="noopener">View full gallery on SmugMug ↗</a></figcaption>
+    </figure>
+    <a class="lb-btn lb-close" href="#portfolio" aria-label="Close">✕</a>
+    <a class="lb-btn lb-prev" href="#lb-32" aria-label="Previous photo">‹</a>
+    <a class="lb-btn lb-next" href="#lb-01" aria-label="Next photo">›</a>
   </div>
 
-<script>
-/* ============================================================
-   GazeLight Studio — homepage interactions
-   No dependencies, no tracking, no data sent anywhere.
-   1. Portfolio filter buttons
-   2. Mobile nav toggle
-   3. Package buttons pre-fill the booking form
-   4. Booking form composes a mailto: to song@gazelightstudio.com
-   5. Portfolio lightbox — full-frame photo viewer, no cropping
-   ============================================================ */
-(function () {
-  'use strict';
-
-  /* ---------- 1. Portfolio filter ---------- */
-  var filterButtons = document.querySelectorAll('.filter-btn');
-  var items = document.querySelectorAll('.g-item');
-
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      filterButtons.forEach(function (b) { b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      var wanted = btn.getAttribute('data-filter');
-      items.forEach(function (item) {
-        var cats = (item.getAttribute('data-cat') || '').split(' ');
-        var show = wanted === 'all' || cats.indexOf(wanted) !== -1;
-        item.classList.toggle('is-hidden', !show);
-      });
-    });
-  });
-
-  /* ---------- 2. Mobile nav ---------- */
-  var toggle = document.querySelector('.nav-toggle');
-  var nav = document.querySelector('.main-nav');
-  if (toggle && nav) {
-    toggle.addEventListener('click', function () {
-      var open = nav.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? '✕' : '☰';
-    });
-    nav.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = '☰';
-      });
-    });
-  }
-
-  /* ---------- 3. Package buttons pre-fill the booking form ---------- */
-  var packageSelect = document.getElementById('bookPackage');
-  document.querySelectorAll('[data-package]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var wanted = link.getAttribute('data-package');
-      if (!packageSelect) return;
-      for (var i = 0; i < packageSelect.options.length; i++) {
-        if (packageSelect.options[i].text.indexOf(wanted.split(' — ')[0]) === 0) {
-          packageSelect.selectedIndex = i;
-          break;
-        }
-      }
-    });
-  });
-
-  /* ---------- 4. Booking form -> mailto ---------- */
-  var form = document.getElementById('bookForm');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var pkg = document.getElementById('bookPackage').value;
-      var date = document.getElementById('bookDate').value.trim();
-      var people = document.getElementById('bookPeople').value.trim();
-      var notes = document.getElementById('bookNotes').value.trim();
-
-      var subject = 'Booking: ' + pkg + ' — GazeLight Studio';
-      var lines = [
-        'Hi GazeLight Studio,',
-        '',
-        'I would like to book: ' + pkg,
-        'Preferred date(s): ' + (date || '— flexible —'),
-        'Who is coming: ' + (people || '—'),
-        '',
-        'Anything we should know:',
-        notes || '—',
-        '',
-        'Thank you!'
-      ];
-      var url = 'mailto:song@gazelightstudio.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(lines.join('\n'));
-      window.location.href = url;
-    });
-  }
-
-  /* ---------- 5. Portfolio lightbox ---------- */
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbGallery = document.getElementById('lbGallery');
-  var lbClose = document.getElementById('lbClose');
-  var lbPrev = document.getElementById('lbPrev');
-  var lbNext = document.getElementById('lbNext');
-  var lbList = [];
-  var lbIndex = 0;
-
-  function visibleItems() {
-    return Array.prototype.filter.call(items, function (item) {
-      return !item.classList.contains('is-hidden');
-    });
-  }
-  function showLb(i) {
-    lbIndex = (i + lbList.length) % lbList.length;
-    var link = lbList[lbIndex];
-    var img = link.querySelector('img');
-    var cap = link.querySelector('.g-cap');
-    lbImg.src = img ? img.getAttribute('src') : '';
-    lbImg.alt = img ? img.getAttribute('alt') : '';
-    lbCap.textContent = cap ? cap.textContent.trim().replace(/\s+/g, ' ') : '';
-    lbGallery.href = link.getAttribute('href');
-  }
-  function openLb(link) {
-    lbList = visibleItems();
-    var at = lbList.indexOf(link);
-    if (at === -1) {
-      lbList = Array.prototype.slice.call(items);
-      at = lbList.indexOf(link);
-    }
-    lightbox.hidden = false;
-    document.body.style.overflow = 'hidden';
-    showLb(at);
-  }
-  function closeLb() {
-    lightbox.hidden = true;
-    document.body.style.overflow = '';
-  }
-  if (lightbox) {
-    items.forEach(function (item) {
-      item.addEventListener('click', function (e) {
-        e.preventDefault();
-        openLb(item);
-      });
-    });
-    lbClose.addEventListener('click', closeLb);
-    lbPrev.addEventListener('click', function () { showLb(lbIndex - 1); });
-    lbNext.addEventListener('click', function () { showLb(lbIndex + 1); });
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLb();
-    });
-    document.addEventListener('keydown', function (e) {
-      if (lightbox.hidden) return;
-      if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowLeft') showLb(lbIndex - 1);
-      if (e.key === 'ArrowRight') showLb(lbIndex + 1);
-    });
-  }
-})();
-</script>
 </body>
 </html>

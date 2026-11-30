@@ -1,6 +1,6 @@
 # GazeLight Studio — redesigned homepage
 
-`index.html` is self-contained — the CSS is inline at the top of `<body>` and the JavaScript at the bottom (no build step, no dependencies). Open it in a browser to preview locally. `style.css` is kept in the repo as the source of the inline block and as the paste-in for SmugMug's Advanced CSS.
+`index.html` is self-contained and has no JavaScript at all (since 2026-11-29) — the CSS is inline at the top of `<body>`, and the portfolio filter, lightbox, mobile menu and booking form work with CSS and mailto links only (no build step, no dependencies). Open it in a browser to preview locally. `style.css` is kept in the repo as the source of the inline block and as the paste-in for SmugMug's Advanced CSS.
 
 ## What changed vs. the current site (walked 2026-11-08)
 
@@ -56,9 +56,9 @@ All 35 portfolio photos are Song's real work from the Category page (Demo n-shGx
 
 ## Put it into SmugMug
 
-1. SmugMug > Customize > Content: replace the homepage with the `<body>` sections of `index.html`, in order. The CSS and JavaScript are inline in the file, so they travel with the paste — no separate steps.
+1. SmugMug > Customize > Content: replace the homepage with the `<body>` sections of `index.html`, in order. The CSS is inline in the file, so it travels with the paste — no separate steps.
 2. If the styles still don't show after pasting (SmugMug sometimes strips `<style>` from HTML blocks), paste `style.css` into Customize > Theme > Advanced CSS instead. That was the actual failure on 2026-11-29: the HTML was live on SmugMug but the custom CSS had never been added, so every dark/gold background was missing.
-3. There is NO JavaScript box in current SmugMug (verified 2026-11-29 against SmugMug's own help docs — the old Top/Bottom JavaScript boxes are from the legacy customizer and are gone; Custom Code blocks are HTML/CSS only, and content blocks strip `<script>`). So the filters, lightbox and booking-form script do not run on SmugMug; the page degrades to photos linking to their SmugMug galleries. A no-JS rebuild (CSS-only filter/lightbox, mailto form) is the fix if the interactions must work there.
-4. Keep the booking email song@gazelight.studio. The booking form only composes a mailto — nothing is sent or stored by the page, so no backend is needed.
+3. No JavaScript is involved anywhere — the page has none, by design. The filter uses radio inputs + `:has()`, the lightbox is one `:target` overlay per photo, the mobile menu is a checkbox, and the booking form posts to a mailto. That is the fix for SmugMug, which has no JavaScript box (verified 2026-11-29 against SmugMug's own help docs — the old Top/Bottom JavaScript boxes are from the legacy customizer and are gone; Custom Code blocks are HTML/CSS only, and content blocks strip `<script>`).
+4. Keep the booking email song@gazelightstudio.com. The booking form only opens a mailto — nothing is sent or stored by the page, so no backend is needed.
 5. Image URLs are already large sizes (L/XL/M, verified 2026-11-08) — no S-size swap needed.
 6. The old $200 / "10+" / "8+" wording is removed everywhere; the new counts are exact numbers (5 / 15 / 35 …), so the site no longer contradicts itself.

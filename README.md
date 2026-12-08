@@ -30,7 +30,7 @@ South Bay mid-range peers: Pacifica Studio (Santa Clara), Rasskazova (San Jose),
 | Kids + Family — 40 min | $299 | 10 retouched (Classic) |
 | Christmas Special — 20 min in-house | $199–$399 (by location) | 5 retouched, shot at the client's own home, limited time |
 
-Add-ons: extra retouched photo $30 · rush 48h $100 · extra person $50 · extra hour $250 · prints 5×7 from $10, 8×10 from $25 · reschedule free once. First-time clients 20% off Mini, Signature, Outdoor, Graduation and Kids.
+Add-ons: extra retouched photo $30 · rush 48h $100 · extra person $50 · extra hour $250 · prints 5×7 from $10, 8×10 from $25 · reschedule free once.
 
 **Pricing basis (aligned 2026-11-08 with Song's Oct files):** `studio-pricing.md` (2026-10-20: Mini $395/30 min, Standard $695/1 hr, Premium $1,150/2 hr) and the $200 intro draft (2026-10-21: $200/40 min, 10 photos is a cap not "10+", first 5 orders, then $295 → $395). The site uses the intro ladder, reduced from the earlier Bay Area draft: Classic is the $200 intro (not $395), Signature is $995 (down from the $1,150 Premium, keeping the proofs + 11×14 print), Mini is a new $150 teaser, and the rest are cut ~10–15%. On 2026-11-27 Song reset the prices: Mini $149, Classic 40 min $299 (the $200 intro and its $295 → $395 step-up are gone), Signature 100 min $699, and the booking email changed to song@gazelightstudio.com.
 

@@ -224,6 +224,10 @@ h3{font-size:1.35rem}
    beats our generic rules. These rules use the same .sm-user-ui
    scope plus !important so they win on SmugMug. They do nothing
    on the standalone page (no .sm-user-ui class there).
+   The last rule widens the page: SmugMug puts an inline
+   max-width:960px on its .sm-page-layout-typetemplate container,
+   which caps our 1160px layout — only !important beats an
+   inline style.
    ============================================================ */
 html.sm-user-ui,html.sm-user-ui body{background-color:var(--paper)!important;color:var(--ink)!important}
 .sm-user-ui h1,.sm-user-ui h2,.sm-user-ui h3,.sm-user-ui h4,.sm-user-ui h5{color:var(--ink)!important}
@@ -241,6 +245,7 @@ html.sm-user-ui,html.sm-user-ui body{background-color:var(--paper)!important;col
 .sm-user-ui a.btn-outline:hover{color:#fff!important}
 .sm-user-ui a.g-item{color:#fff!important}
 .sm-user-ui a.lb-btn{color:#fff!important}
+.sm-user-ui .sm-page-layout-typetemplate{max-width:1160px!important}
 </style>
 
 <!-- ============================================================

@@ -21,9 +21,9 @@ South Bay mid-range peers: Pacifica Studio (Santa Clara), Rasskazova (San Jose),
 |---|---|---|
 | Mini — 10 min studio | $149 | 5 retouched, 1 outfit/backdrop, up to 2 people |
 | Classic — 40 min studio | $299 | 10 retouched (cap), 2 outfits/backdrops, up to 6 people |
-| Signature — 100 min studio | $699 | 35 retouched + all colour-corrected proofs + 11×14 framed print, 3–4 outfits, up to 10 people |
-| Outdoor Classic — 60 min | $395 | 20 retouched, 1 location, Silicon Valley travel incl. |
-| Outdoor Signature — 90 min | $495 | 30 retouched, 1–2 locations, up to 10 people |
+| Signature — 100 min studio | $699 | 35 retouched + all colour-corrected proofs + 11×14 framed print, 3–4 outfits, up to 6 people |
+| Outdoor Classic — 40 min | $395 | 15 retouched, 1 location, Silicon Valley travel incl. |
+| Outdoor Signature — 90 min | $595 | 25 retouched, 1–2 locations, up to 10 people |
 | Graduation Studio — 40 min | $299 | 10 retouched, family included |
 | Graduation Campus — 60 min | $395 | 20 retouched, 3–4 campus spots |
 | Kids Mini — 30 min | $250 | 10+ retouched, 1–2 outfits |
